@@ -1,0 +1,12 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+news_hub.db
+static/charts/*.png
+.DS_Store
+
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><span class="eyebrow">{{ t('DISCOVER','اكتشف') }}</span><h1>{{ t('Search results','نتائج البحث') }}</h1><p>{{ t('Results for','نتائج البحث عن') }}: <strong>{{ q }}</strong></p></div>
+{% include "_cards.html" %}
+{% endblock %}

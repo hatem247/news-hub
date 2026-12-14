@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-heading"><span class="eyebrow">NEWS HUB / ADMIN</span><h1>{{ page_title }}</h1><p>{{ t('A practical overview powered by Python data libraries.','نظرة عامة باستخدام مكتبات تحليل البيانات في بايثون.') }}</p></div>
+<div class="stats-grid">
+ <div class="stat-card"><span>{{ t('Articles','الأخبار') }}</span><strong>{{ total }}</strong></div>
+ <div class="stat-card"><span>{{ t('Registered users','المستخدمون') }}</span><strong>{{ users }}</strong></div>
+ <div class="stat-card"><span>{{ t('Total views','المشاهدات') }}</span><strong>{{ views }}</strong></div>
+ <div class="stat-card"><span>{{ t('Average views','متوسط المشاهدات') }}</span><strong>{{ stats.average }}</strong></div>
+</div>
+<div class="chart-grid"><div class="chart-card"><h3>{{ t('Articles by category','الأخبار حسب القسم') }}</h3><img src="{{ url_for('static', filename=stats.category_chart) }}?v={{ total }}" alt="Category chart"></div>
+<div class="chart-card"><h3>{{ t('Publishing activity','نشاط النشر') }}</h3><img src="{{ url_for('static', filename=stats.timeline_chart) }}?v={{ total }}" alt="Timeline chart"></div></div>
+<div class="panel"><h2>{{ t('Add a news article','إضافة خبر') }}</h2><form class="admin-form" method="post" action="{{ url_for('add_article') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input name="title_en" placeholder="English title" required><input name="title_ar" placeholder="العنوان بالعربية" required>
+<textarea name="description_en" placeholder="English summary" required></textarea><textarea name="description_ar" placeholder="ملخص الخبر بالعربية" required>
+</textarea><select name="category">{% for key, value in categories.items() %}<option value="{{ key }}">{{ value[lang] }}</option>{% endfor %}</select>
+<input name="image_url" placeholder="Image URL (optional)"><input name="source" placeholder="Publisher / المصدر"><input name="url" placeholder="Original article URL">
+<button class="primary-btn">{{ t('Publish article','نشر الخبر') }}</button></form></div>
+<div class="panel"><h2>{{ t('Recently added','أحدث الأخبار المضافة') }}</h2>
+{% for item in latest %}<div class="admin-row"><span>{{ item.title_en or item.title_ar }}</span><form method="post" action="{{ url_for('delete_article', article_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">{{ t('Delete','حذف') }}</button></form></div>{% else %}<p>{{ t('No local articles yet.','لا توجد أخبار محلية مضافة بعد.') }}</p>{% endfor %}</div>
+<p class="small-note">NumPy: mean / max / standard deviation · Pandas: grouping and aggregation · Matplotlib: chart generation.</p>
+{% endblock %}

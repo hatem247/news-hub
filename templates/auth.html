@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth-wrap"><form class="auth-card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <span class="eyebrow">NEWS HUB ACCOUNT</span><h1>{{ page_title }}</h1>
+  {% if mode == 'register' %}<label>{{ t('Username','اسم المستخدم') }}<input name="username" required minlength="2"></label>{% endif %}
+  <label>{{ t('Email address','البريد الإلكتروني') }}<input type="email" name="email" required></label>
+  <label>{{ t('Password','كلمة المرور') }}<input type="password" name="password" required minlength="6"></label>
+  <button class="primary-btn full">{{ t('Create account','إنشاء حساب') if mode == 'register' else t('Sign in','تسجيل الدخول') }}</button>
+  <p class="auth-switch">{{ t('Already have an account?','لديك حساب بالفعل؟') if mode == 'register' else t('New to NEWS HUB?','ليس لديك حساب؟') }}
+  <a href="{{ url_for('login') if mode == 'register' else url_for('register') }}">{{ t('Sign in','تسجيل الدخول') if mode == 'register' else t('Create account','إنشاء حساب') }}</a></p>
+</form></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">{{ t('YOUR DAILY BRIEFING','ملخصك الإخباري اليومي') }}</span>
+  <h1>{{ t('The world, in focus.','العالم.. بصورة أوضح.') }}</h1>
+  <p>{{ t('Discover the stories shaping today, from trusted publishers around the world.','اكتشف أهم القصص والأحداث من مصادر إخبارية حول العالم.') }}</p>
+  <a class="primary-btn" href="#latest">{{ t('Explore latest stories','اكتشف أحدث الأخبار') }} <span>↗</span></a></div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-letter">N</div><div class="hero-chip">NEWS / 24</div></div>
+</section>
+<div class="section-heading" id="latest"><div><span class="eyebrow">{{ t('STAY INFORMED','ابقَ على اطلاع') }}</span><h2>{{ t('Latest stories','أحدث الأخبار') }}</h2></div><span class="live-dot">{{ t('LATEST FEED','تحديثات الأخبار') }}</span></div>
+{% include "_cards.html" %}
+{% endblock %}

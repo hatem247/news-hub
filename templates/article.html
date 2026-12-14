@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+{% set title = article.get('title_' + lang) or article.get('title') or article.get('title_en') or article.get('title_ar') %}
+{% set desc = article.get('description_' + lang) or article.get('description') or article.get('description_en') or article.get('description_ar') %}
+<article class="article-page">
+  <a class="back-link" href="{{ url_for('index') }}">← {{ t('Back to news','العودة للأخبار') }}</a>
+  <div class="article-meta">{{ article.source or 'News source' }} · {{ (article.published_at or '')[:10] }}</div>
+  <h1>{{ title }}</h1>
+  {% if article.image_url %}<img class="article-cover" src="{{ article.image_url }}" alt="">{% endif %}
+  <p class="article-lead">{{ desc }}</p>
+  <div class="article-note">{{ t('This page displays the available news summary. Read the full report at the original publisher.','تعرض هذه الصفحة الملخص المتاح للخبر. يمكنك قراءة التقرير الكامل لدى الناشر الأصلي.') }}</div>
+  <a class="primary-btn" href="{{ article.url or '#' }}" target="_blank" rel="noopener">{{ t('Read at original source','اقرأ لدى المصدر الأصلي') }} ↗</a>
+  {% if current_user and (article.id|string).isdigit() %}
+  <form method="post" action="{{ url_for('favorite', article_id=article.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="primary-btn" type="submit">{{ t('Save / remove favorite','حفظ / إزالة من المحفوظات') }}</button>
+  </form>
+  {% endif %}
+</article>
+{% endblock %}
